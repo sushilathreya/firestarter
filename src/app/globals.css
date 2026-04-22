@@ -1,0 +1,179 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+@import "tailwindcss";
+
+:root {
+  --paper: #d5ebb2;
+  --paper-deep: #b7d489;
+  --panel: rgba(234, 248, 204, 0.88);
+  --panel-strong: rgba(243, 252, 225, 0.98);
+  --ink: #163328;
+  --ink-strong: #0d2119;
+  --ink-muted: #355346;
+  --ink-soft: #5d8065;
+  --line: rgba(16, 55, 39, 0.16);
+  --line-strong: rgba(16, 55, 39, 0.28);
+  --accent: #2f8f5b;
+  --accent-strong: #18734c;
+  --fire: #d9422f;
+  --danger: #a9372c;
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+  --font-mono: "SFMono-Regular", "Menlo", "Monaco", monospace;
+  --gba-shell: #f8f8f0;
+  --gba-shell-deep: #ebe9dc;
+  --gba-shadow: #45485c;
+  --gba-inner: #cfcfc5;
+  --hp-green: #56b860;
+  --hp-yellow: #d0b348;
+  --hp-red: #d85a4e;
+  --hp-track: #2f3445;
+  --hp-back: #ede7bf;
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(47, 143, 91, 0.16), transparent 26%),
+    radial-gradient(circle at right 18%, rgba(217, 66, 47, 0.12), transparent 20%),
+    linear-gradient(180deg, #d7ecb7 0%, #c5df99 55%, #b2ce84 100%);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(16, 55, 39, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 55, 39, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.45;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 88%);
+}
+
+.gba-window {
+  background: linear-gradient(180deg, var(--gba-shell) 0%, var(--gba-shell-deep) 100%);
+  border: 3px solid var(--gba-shadow);
+  box-shadow:
+    inset 0 0 0 3px var(--gba-inner),
+    6px 6px 0 rgba(69, 72, 92, 0.38);
+  border-radius: 10px;
+}
+
+.gba-window-flat {
+  background: linear-gradient(180deg, rgba(248, 248, 240, 0.96) 0%, rgba(235, 233, 220, 0.94) 100%);
+  border: 3px solid rgba(69, 72, 92, 0.72);
+  box-shadow: inset 0 0 0 3px rgba(207, 207, 197, 0.82);
+  border-radius: 10px;
+}
+
+.gba-triangle {
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid rgba(52, 56, 73, 0.45);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.gba-triangle-done {
+  border-left-color: var(--accent-strong);
+  filter: drop-shadow(1px 1px 0 rgba(16, 55, 39, 0.18));
+}
+
+.pokemon-hp-shell {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.pokemon-hp-label {
+  font-family: var(--font-display), monospace;
+  font-size: 9px;
+  color: #8d6e31;
+  letter-spacing: 0.08em;
+}
+
+.pokemon-hp-track {
+  position: relative;
+  height: 12px;
+  border: 2px solid var(--hp-track);
+  background: linear-gradient(180deg, #efe8c4 0%, #ddd5a8 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.pokemon-hp-track::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background-image: linear-gradient(90deg, rgba(47, 52, 69, 0.11) 1px, transparent 1px);
+  background-size: 10px 100%;
+  pointer-events: none;
+}
+
+.pokemon-hp-fill {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  min-width: 0;
+  background: linear-gradient(180deg, var(--hp-green) 0%, #2b8b3e 100%);
+}
+
+.pokemon-hp-fill[data-tone="yellow"] {
+  background: linear-gradient(180deg, #e6cb65 0%, var(--hp-yellow) 100%);
+}
+
+.pokemon-hp-fill[data-tone="red"] {
+  background: linear-gradient(180deg, #ef907c 0%, var(--hp-red) 100%);
+}
+
+.pokemon-hp-value {
+  font-family: var(--font-display), monospace;
+  font-size: 9px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(217, 66, 47, 0.24);
+  color: var(--ink-strong);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(16, 55, 39, 0.24);
+}
